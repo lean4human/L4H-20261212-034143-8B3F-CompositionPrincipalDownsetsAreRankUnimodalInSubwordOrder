@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list satisfies the membership premise and has total weight zero. The source includes it as the empty composition on page six.",
+      "clause": "positive-compositions",
+      "conclusion": "For each list satisfying the positivity premise, the remainder of the target asks for a peak in the rank counts of its principal ideal.",
+      "definitions": "A finite ordered sequence of strictly positive integers is encoded as a list of natural numbers with a positivity condition on each member.",
+      "dependencies": "The statement uses Mathlib list and natural-number types for the composition domain. It assumes no external combinatorial theorem.",
+      "hypotheses": "The positivity premise is mandatory for every part. The target places no restriction on the number, size, or order of the parts.",
+      "nonvacuity": "Every list made of positive natural numbers satisfies the premise. Examples include the one-part list with part two and the nonmonotone list with parts two, one, and two.",
+      "quantifiers": "The article quantifies over every upper composition. The outer quantifier ranges over finite lists and the implication restricts them to positive parts.",
+      "scope_and_credit": "This is the full composition domain of Vincent Vatter’s Conjecture Two dot Six. The weakly monotone parts in his preceding corollary are a special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton containing the empty list is the correct downset for an empty upper composition. Keeping the tail at each step includes the empty embedding for every upper composition.",
+      "clause": "subword-downset",
+      "conclusion": "An embedding either skips the first position or uses it for its first part and embeds its remaining parts in the tail. These alternatives give both directions of the membership correspondence.",
+      "definitions": "Folding from the right gives all embedded tails. At each head position the union keeps those tails and also prefixes every positive number up to the head part to every tail.",
+      "dependencies": "The fold uses finite set union, range, indexed finite union, and image. The set operations identify equal lists produced by different embeddings.",
+      "hypotheses": "The input parts are positive. The prefix choices are exactly the allowed positive integers because each offset is from zero up to one below the current part.",
+      "nonvacuity": "Choosing to skip every position gives the empty member. Choosing the full part value at every position gives the upper composition itself.",
+      "quantifiers": "For each candidate composition the source asks for some strictly increasing tuple of positions in the upper composition, with a weak bound at every chosen position.",
+      "scope_and_credit": "Vatter’s page six definition uses increasing indices and weak comparison at chosen positions. Sagan’s aligned componentwise order supplies the background theorem for the special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list has sum zero. The upper composition reaches its own total weight, which bounds the rank of every embedded composition.",
+      "clause": "composition-weight",
+      "conclusion": "The equality test in the filter compares the total of the parts to the specified rank, as required by the frozen rank definition.",
+      "definitions": "The rank is the sum of the entries in their list representation. The corresponding layered permutation has this many entries.",
+      "dependencies": "The definition uses the natural-number list sum from Mathlib, and the finite downset supplies the compositions whose ranks are tested.",
+      "hypotheses": "Every nonempty allowed composition has a positive part sum. The empty composition contributes the empty sum.",
+      "nonvacuity": "A one-part composition with part two has rank two even though it uses a single position. The sum therefore captures the rank used by the source.",
+      "quantifiers": "Each composition in the finite downset is assigned its own weight before it is tested against the rank being counted.",
+      "scope_and_credit": "The weight convention follows from Vatter’s page six correspondence between the parts of a composition and the lengths of the corresponding layers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty composition is the sole member at rank zero. Equality at the upper rank forces every positive part to be used at its full size, giving the upper composition alone.",
+      "clause": "rank-enumeration",
+      "conclusion": "The count in the frozen formula equals the cardinality of the filtered finite set. Each composition contributes one unit, even when several embeddings give that same list.",
+      "definitions": "The rank of a composition is the sum of its parts, which is the length of its layered permutation. The filter tests that sum and finite set cardinality gives the count.",
+      "dependencies": "This enumeration uses the previous finite downset construction and the list sum and finite set filter and cardinality from Mathlib.",
+      "hypotheses": "The inequalities at selected positions and positivity of unselected upper parts imply that every downset member has weight at most the weight of the upper composition.",
+      "nonvacuity": "For an upper composition with parts one and two, the one-part composition with part one is produced at either position and contributes a single rank-one member.",
+      "quantifiers": "For each integer rank from zero to the weight of the upper composition, the count ranges over every distinct composition in its downset at that rank.",
+      "scope_and_credit": "Vatter defines rank-unimodality by element counts on page four. His rank-preserving correspondence on page six makes those counts agree with the counts by pattern length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A peak at either endpoint leaves one range of adjacent pairs empty. At weight zero the only peak is zero, both ranges are empty, and the sequence consists of one term.",
+      "clause": "weak-peak",
+      "conclusion": "The rank count at the next rank is at least the current count before the peak and at most the current count after reaching the peak. Equality is permitted on either side.",
+      "definitions": "The peak is a natural number bounded above by the weight of the upper composition. The two adjacent comparisons encode the weak inequalities in the finite rank sequence.",
+      "dependencies": "The peak assertion uses the rank count defined immediately above it and ordinary natural-number order. Its bounds require no extra lemma or imported conjecture.",
+      "hypotheses": "The increasing range requires a rank strictly below the peak, which also places it below the upper rank. The decreasing range starts at the peak and ends just before the upper rank.",
+      "nonvacuity": "For an upper composition of positive weight, every adjacent pair in the rank sequence is covered by one of the two comparisons. The assertion tests monotonicity throughout the sequence.",
+      "quantifiers": "A peak exists separately for each valid upper composition. The two universal rank quantifiers run over adjacent pairs before that peak and adjacent pairs from the peak onward.",
+      "scope_and_credit": "The target asserts the positive direction of Vatter’s general conjecture and uses his weak unimodality convention from page three. The layered-permutation sentence is an equivalent restatement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "877175333cba70677e17be510dbb8b55c4d16c1620c54abbe3572cedfda85ce5",
+  "repository": "lean4human/L4H-20261212-034143-8B3F-CompositionPrincipalDownsetsAreRankUnimodalInSubwordOrder",
+  "reviewer_operation": "site-review-NgEOAsMsRfihRqEVYl-e7eaEjCTWFNXW4Zbcm2Z4ABw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Conjecture Two dot Six quantifies over every composition under the generalized subword order defined on page six. The audited clauses preserve the positive-part domain and the empty composition, the full principal downset, the counts of distinct lists by sum, and both weak inequalities around a peak. The second sentence follows under the rank-preserving bijection with layered permutations and adds no independent condition. Corollary Two dot Five and the finite verification have restricted scope, so the frozen target correctly keeps the general quantifier.",
+  "source_digest": "25cd091439ecf28550d26e3807fef073f4d3a0ef2f85c45de13bcececc6a63a7",
+  "target_id": "proposition"
+}
