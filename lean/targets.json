@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034143-8B3F-CompositionPrincipalDownsetsAreRankUnimodalInSubwordOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a composition $w$, let\n$$\na_r(w)=\\#\\{u\\mid u\\preceq w,\\ |u|=r\\}\\qquad (0\\le r\\le |w|)\n$$\nbe the number of distinct compositions of rank $r$ in the principal downset of $w$ under generalized subword order. Is this downset rank-unimodal for every $w$? Equivalently, must there always be an integer $p$ with $0\\le p\\le |w|$ such that\n$$\na_0(w)\\le\\cdots\\le a_p(w)\\ge\\cdots\\ge a_{|w|}(w)?\n$$",
+          "title": "Vatter’s conjecture on rank unimodality of principal downsets of compositions in subword order",
+          "value": "Through the correspondence between compositions and layered permutations, the conjecture is equivalent to rank-unimodality of every layered permutation’s principal downset under pattern containment."
+        },
+        "zh": {
+          "statement": "给定组成 $w$，令\n$$\na_r(w)=\\#\\{u\\mid u\\preceq w,\\ |u|=r\\}\\qquad (0\\le r\\le |w|)\n$$\n为广义子词序下秩为 $r$ 且属于 $w$ 的主下降理想的不同组成数。对每个 $w$，这个主下降理想都秩单峰吗？等价地，是否总有整数 $p$ 满足 $0\\le p\\le |w|$，且\n$$\na_0(w)\\le\\cdots\\le a_p(w)\\ge\\cdots\\ge a_{|w|}(w)?\n$$",
+          "title": "Vatter 关于子词序下组成的主下降理想秩单峰的猜想",
+          "value": "通过组成与分层排列的对应，这个猜想等价于排列模式包含序下每个分层排列的主下降理想都秩单峰。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vincent Vatter"
+        ],
+        "locator": "Second arXiv version, page seven, Conjecture Two dot Six.",
+        "path": "README.md",
+        "prior_credit": "Vincent Vatter records in the second version that he asked Bruce E. Sagan about rectangular compositions at Permutation Patterns in 2007. Sagan proved rank-unimodality for the componentwise order. Vatter uses that theorem to prove the generalized subword case for weakly increasing or weakly decreasing parts. Vatter reports that he and Michael Albert verified the conjecture through the length bound of thirty-four stated in the paper.",
+        "revision": "d78c4a3caac897ecb41607ac4f31ec766913945a",
+        "sha256": "25cd091439ecf28550d26e3807fef073f4d3a0ef2f85c45de13bcececc6a63a7"
+      },
+      "state": "preparing",
+      "target_digest": "2a7e160e2b0f59f340e705cc2d8c7c03bf756e6460fece5b7507ce43310fa173"
+    }
+  }
 }
