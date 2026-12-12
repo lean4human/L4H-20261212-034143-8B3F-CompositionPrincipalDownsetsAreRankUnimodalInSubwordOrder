@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A composition is a finite list of positive integers. The empty list is included and has rank zero.",
+      "id": "positive-compositions",
+      "lean_fragment": "  ∀ w : List ℕ, (∀ part ∈ w, 0 < part) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u=(u_1,\\ldots,u_k)$ and $w=(w_1,\\ldots,w_\\ell)$, write $u\\preceq w$ if there exist indices\n$$\n1\\le i_1<\\cdots<i_k\\le\\ell\n$$\nwith $u_j\\le w_{i_j}$ for every $1\\le j\\le k$. The empty composition has the empty embedding. Count each composition once even if it has several embeddings.",
+      "id": "subword-downset",
+      "lean_fragment": "    let downset : Finset (List ℕ) :=\n      w.foldr\n        (fun part tails =>\n          tails ∪ (Finset.range part).biUnion\n            (fun offset => tails.image (fun u => (offset + 1) :: u)))\n        {[]}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rank $|u|$ is the sum of the parts of $u$.",
+      "id": "composition-weight",
+      "lean_fragment": "    let rankCount : ℕ → ℕ :=\n      fun rank => (downset.filter (fun u => u.sum = rank)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a composition $w$, let\n$$\na_r(w)=\\#\\{u\\mid u\\preceq w,\\ |u|=r\\}\\qquad (0\\le r\\le |w|)\n$$\nbe the number of distinct compositions of rank $r$ in the principal downset of $w$ under generalized subword order.",
+      "id": "rank-enumeration",
+      "lean_fragment": "    let rankCount : ℕ → ℕ :=\n      fun rank => (downset.filter (fun u => u.sum = rank)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is this downset rank-unimodal for every $w$? Equivalently, must there always be an integer $p$ with $0\\le p\\le |w|$ such that\n$$\na_0(w)\\le\\cdots\\le a_p(w)\\ge\\cdots\\ge a_{|w|}(w)?\n$$",
+      "id": "weak-peak",
+      "lean_fragment": "    ∃ peak : ℕ, peak ≤ w.sum ∧\n      (∀ rank : ℕ, rank < peak → rankCount rank ≤ rankCount (rank + 1)) ∧\n      (∀ rank : ℕ, peak ≤ rank → rank < w.sum →\n        rankCount (rank + 1) ≤ rankCount rank)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d78c4a3caac897ecb41607ac4f31ec766913945a",
+  "reading": {
+    "en": {
+      "contribution": "The target represents compositions by finite lists of positive parts and builds their generalized subword ideals by taking finite unions. It counts the resulting lists by total weight and expresses unimodality by adjacent comparisons around a bounded peak.",
+      "credit": "Vincent Vatter states the general conjecture in the second arXiv version. He traces the rectangular question to his discussion with Bruce E. Sagan in 2007. Sagan proved the componentwise result, and Vatter used it to establish the weakly monotone case. Michael Albert and Vatter carried out the bounded verification reported in the paper.",
+      "motivation": "The conjecture asks whether the numbers of distinct embedded compositions at successive total weights always rise weakly to a peak and then fall weakly. Layer sizes identify this with the corresponding rank question for layered permutations.",
+      "statement": "For a composition $w$, let\n$$\na_r(w)=\\#\\{u\\mid u\\preceq w,\\ |u|=r\\}\\qquad (0\\le r\\le |w|)\n$$\nbe the number of distinct compositions of rank $r$ in the principal downset of $w$ under generalized subword order. Is this downset rank-unimodal for every $w$? Equivalently, must there always be an integer $p$ with $0\\le p\\le |w|$ such that\n$$\na_0(w)\\le\\cdots\\le a_p(w)\\ge\\cdots\\ge a_{|w|}(w)?\n$$",
+      "title": "Vatter’s conjecture on rank unimodality of principal downsets of compositions in subword order"
+    },
+    "zh": {
+      "contribution": "形式陈述用有限正整数列表示组成，通过有限集合的并集构造广义子词序下的主下降理想。对所得列表按部件总和计数，再以有界峰值两侧的相邻项弱不等式表达单峰性。",
+      "credit": "Vincent Vatter 在 arXiv 第二版提出一般猜想，并将矩形情形追溯到他在二〇〇七年向 Bruce E. Sagan 提出的问题。Sagan 证明了按部件对齐比较的结论，Vatter 据此证明部件弱单调的情形。论文报告的有限核验由 Michael Albert 与 Vatter 完成。",
+      "motivation": "这个猜想问的是，按部件总和逐秩清点不同的可嵌入组成时，所得数列是否总是先弱递增再弱递减。用层长编码分层排列，同一问题也可表述为分层排列的主下降理想是否秩单峰。",
+      "statement": "给定组成 $w$，令\n$$\na_r(w)=\\#\\{u\\mid u\\preceq w,\\ |u|=r\\}\\qquad (0\\le r\\le |w|)\n$$\n为广义子词序下秩为 $r$ 且属于 $w$ 的主下降理想的不同组成数。对每个 $w$，这个主下降理想都秩单峰吗？等价地，是否总有整数 $p$ 满足 $0\\le p\\le |w|$，且\n$$\na_0(w)\\le\\cdots\\le a_p(w)\\ge\\cdots\\ge a_{|w|}(w)?\n$$",
+      "title": "Vatter 关于子词序下组成的主下降理想秩单峰的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034143-8B3F-CompositionPrincipalDownsetsAreRankUnimodalInSubwordOrder",
+  "review_scope": {
+    "boundary_cases": "The empty upper composition has only its empty subword. A peak at either end leaves the corresponding side empty, and equal adjacent counts are allowed.",
+    "correspondence": {
+      "conclusion": "For each upper composition a rank at or below its total weight separates weak increase from weak decrease in the sequence of counts of distinct downset elements.",
+      "correspondence": "For each upper part the right fold allows skipping its position or prefixing any positive value up to that part. This enumerates exactly the subword ideal. Filtering the resulting set by sum yields the rank counts, and the adjacent inequalities give weak unimodality.",
+      "definitions": "Pages three and four define weak unimodality and rank counting. Page six defines subword containment through increasing positions with weak part bounds and equates total part weight with layered permutation length.",
+      "hypotheses": "The frozen statement ranges over finite ordered lists of positive integer parts. Every such list is admitted, including the empty composition.",
+      "reviewer": "site-review-NgEOAsMsRfihRqEVYl-e7eaEjCTWFNXW4Zbcm2Z4ABw",
+      "scope": "The target covers the composition assertion in full. Page six supplies a rank-preserving bijection with layered permutations, so the second sentence of the conjecture has the same mathematical content.",
+      "source_statement": "Conjecture Two dot Six on page seven of Vincent Vatter’s second arXiv version asserts rank unimodality for the principal downset of every composition in subword order."
+    },
+    "dependencies": "The target imports Mathlib for lists, finite sets and natural-number arithmetic. The article’s results about componentwise order and weakly monotone parts establish background special cases.",
+    "domains": "Upper and lower compositions are finite ordered lists of strictly positive natural numbers. The peak and the counts are natural numbers, and ranks run from zero through the weight of the upper composition.",
+    "nonvacuity": "The downset always contains the empty composition and the upper composition. The peak bounds and the two index ranges ensure that every adjacent pair in the rank sequence is tested.",
+    "preparer": "site-publication-d78c4a3caac897ecb41607ac4f31ec766913945a",
+    "reviewer": "site-review-NgEOAsMsRfihRqEVYl-e7eaEjCTWFNXW4Zbcm2Z4ABw",
+    "source_sha256": "25cd091439ecf28550d26e3807fef073f4d3a0ef2f85c45de13bcececc6a63a7",
+    "target_digest": "2a7e160e2b0f59f340e705cc2d8c7c03bf756e6460fece5b7507ce43310fa173"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vincent Vatter"
+    ],
+    "locator": "Second arXiv version, page seven, Conjecture Two dot Six.",
+    "path": "README.md",
+    "prior_credit": "Vincent Vatter records in the second version that he asked Bruce E. Sagan about rectangular compositions at Permutation Patterns in 2007. Sagan proved rank-unimodality for the componentwise order. Vatter uses that theorem to prove the generalized subword case for weakly increasing or weakly decreasing parts. Vatter reports that he and Michael Albert verified the conjecture through the length bound of thirty-four stated in the paper.",
+    "revision": "d78c4a3caac897ecb41607ac4f31ec766913945a",
+    "sha256": "25cd091439ecf28550d26e3807fef073f4d3a0ef2f85c45de13bcececc6a63a7"
+  },
+  "source_digest": "25cd091439ecf28550d26e3807fef073f4d3a0ef2f85c45de13bcececc6a63a7",
+  "sources": {
+    "README.md": {
+      "sha256": "25cd091439ecf28550d26e3807fef073f4d3a0ef2f85c45de13bcececc6a63a7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ w : List ℕ, (∀ part ∈ w, 0 < part) →\n    let downset : Finset (List ℕ) :=\n      w.foldr\n        (fun part tails =>\n          tails ∪ (Finset.range part).biUnion\n            (fun offset => tails.image (fun u => (offset + 1) :: u)))\n        {[]}\n    let rankCount : ℕ → ℕ :=\n      fun rank => (downset.filter (fun u => u.sum = rank)).card\n    ∃ peak : ℕ, peak ≤ w.sum ∧\n      (∀ rank : ℕ, rank < peak → rankCount rank ≤ rankCount (rank + 1)) ∧\n      (∀ rank : ℕ, peak ≤ rank → rank < w.sum →\n        rankCount (rank + 1) ≤ rankCount rank)\n",
+    "state": "preparing",
+    "target_digest": "2a7e160e2b0f59f340e705cc2d8c7c03bf756e6460fece5b7507ce43310fa173"
+  },
+  "target_id": "proposition"
+}
