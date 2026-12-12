@@ -24,6 +24,30 @@
           "value": "通过组成与分层排列的对应，这个猜想等价于排列模式包含序下每个分层排列的主下降理想都秩单峰。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty upper composition has only its empty subword. A peak at either end leaves the corresponding side empty, and equal adjacent counts are allowed.",
+        "correspondence": {
+          "conclusion": "For each upper composition a rank at or below its total weight separates weak increase from weak decrease in the sequence of counts of distinct downset elements.",
+          "correspondence": "For each upper part the right fold allows skipping its position or prefixing any positive value up to that part. This enumerates exactly the subword ideal. Filtering the resulting set by sum yields the rank counts, and the adjacent inequalities give weak unimodality.",
+          "definitions": "Pages three and four define weak unimodality and rank counting. Page six defines subword containment through increasing positions with weak part bounds and equates total part weight with layered permutation length.",
+          "hypotheses": "The frozen statement ranges over finite ordered lists of positive integer parts. Every such list is admitted, including the empty composition.",
+          "reviewer": "site-review-NgEOAsMsRfihRqEVYl-e7eaEjCTWFNXW4Zbcm2Z4ABw",
+          "scope": "The target covers the composition assertion in full. Page six supplies a rank-preserving bijection with layered permutations, so the second sentence of the conjecture has the same mathematical content.",
+          "source_statement": "Conjecture Two dot Six on page seven of Vincent Vatter’s second arXiv version asserts rank unimodality for the principal downset of every composition in subword order."
+        },
+        "dependencies": "The target imports Mathlib for lists, finite sets and natural-number arithmetic. The article’s results about componentwise order and weakly monotone parts establish background special cases.",
+        "domains": "Upper and lower compositions are finite ordered lists of strictly positive natural numbers. The peak and the counts are natural numbers, and ranks run from zero through the weight of the upper composition.",
+        "evidence": {
+          "audit_sha256": "0d885fe1815141404b576ad97b1205dc0b08fd157fed1a1c9d647f40a86c21c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "877175333cba70677e17be510dbb8b55c4d16c1620c54abbe3572cedfda85ce5"
+        },
+        "nonvacuity": "The downset always contains the empty composition and the upper composition. The peak bounds and the two index ranges ensure that every adjacent pair in the rank sequence is tested.",
+        "preparer": "site-publication-d78c4a3caac897ecb41607ac4f31ec766913945a",
+        "reviewer": "site-review-NgEOAsMsRfihRqEVYl-e7eaEjCTWFNXW4Zbcm2Z4ABw",
+        "source_sha256": "25cd091439ecf28550d26e3807fef073f4d3a0ef2f85c45de13bcececc6a63a7",
+        "target_digest": "2a7e160e2b0f59f340e705cc2d8c7c03bf756e6460fece5b7507ce43310fa173"
+      },
       "source": {
         "authors": [
           "Vincent Vatter"
@@ -34,7 +58,7 @@
         "revision": "d78c4a3caac897ecb41607ac4f31ec766913945a",
         "sha256": "25cd091439ecf28550d26e3807fef073f4d3a0ef2f85c45de13bcececc6a63a7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2a7e160e2b0f59f340e705cc2d8c7c03bf756e6460fece5b7507ce43310fa173"
     }
   }
